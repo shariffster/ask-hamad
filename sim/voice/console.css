@@ -1,0 +1,59 @@
+#hamad-voice{--paper:#faf7ef;--ink:#292826;--plum:#682b44;--pad:clamp(12px,2vw,28px);position:fixed;inset:0;z-index:42;pointer-events:none;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+#hamad-voice>*{pointer-events:auto;position:absolute}
+#hamad-voice [hidden]{display:none!important}
+#hamad-voice button,#hamad-voice input{font:inherit}
+#hamad-voice button{min-height:36px;padding:6px 11px;border:0;border-radius:5px;background:transparent;cursor:pointer;color:inherit}
+#hamad-voice button:focus-visible,#hamad-voice input:focus-visible{outline:3px solid #dcaa57;outline-offset:2px}
+#hamad-voice button:disabled{opacity:.6;cursor:progress}
+#hamad-voice .hv-tools{display:flex;align-items:center;gap:4px;left:var(--pad);bottom:93px;background:var(--paper);border-radius:9px;padding:4px;box-shadow:0 3px 16px #24201e27}
+#hamad-voice .hv-ask{display:flex;align-items:center;gap:7px;color:white;background:var(--plum);font-weight:600}
+#hamad-voice .hv-present{font-size:12px}
+#hamad-voice .hv-dialog{left:var(--pad);bottom:145px;width:min(344px,calc(100vw - 24px));background:var(--paper);border-radius:10px;padding:14px 16px;box-shadow:0 6px 20px #201b1a30}
+#hamad-voice header{display:flex;align-items:center;gap:6px}
+#hamad-voice h2{font:normal 23px/1.2 Georgia,serif;letter-spacing:-.025em;flex:1;margin:0}
+#hamad-voice .hv-status{min-height:2.6em;margin:9px 0;font-size:14px}
+#hamad-voice .hv-mic{background:var(--plum);color:#fff}#hamad-voice .hv-device{font-size:12px}
+#hamad-voice form{display:flex;margin:11px 0 8px;border-bottom:1px solid #aaa394}
+#hamad-voice input{background:white;border:1px solid #c7c1b4;color:var(--ink);padding:8px;width:0;flex:1;border-radius:4px}
+#hamad-voice .hv-choices{display:flex;gap:4px;flex-wrap:wrap}#hamad-voice .hv-choices button{border:1px solid #c8c2b6;font-size:12px;min-height:30px;padding:4px 8px}
+#hamad-voice .hv-radio{right:var(--pad);bottom:93px;width:min(325px,calc(100vw - 24px));color:#fffaf0;background:rgba(41,40,38,.93);backdrop-filter:blur(12px);border-radius:10px;padding:9px 13px;box-shadow:0 4px 18px #302b2626}
+#hamad-voice .hv-radio header button{font-size:12px;padding:4px 6px}#hamad-voice .hv-radio header .hv-min{font-size:22px;min-width:31px}
+#hamad-voice .hv-channel{display:flex;justify-content:space-between;align-items:center;padding-top:7px;border-top:1px solid #ffffff33;color:#d8d4cc;font-size:12px}
+#hamad-voice .hv-channel strong{color:#efe7d9}#hamad-voice .hv-info{font-size:13px;margin:8px 0;color:#f0d9b3}
+#hamad-voice .hv-history{max-height:min(26vh,190px);overflow:auto}
+#hamad-voice .hv-event{font-size:12px;color:#d8d4cc;padding:6px 0;min-height:28px;text-align:left;width:100%;border-top:1px solid #ffffff27;border-radius:0}
+#hamad-voice .hv-event[aria-pressed=true]{color:#ffe1aa}
+#hamad-voice .hv-history p{margin:1px 0 5px;font-size:13px}
+#hamad-voice .hv-plane{color:#ffe4b6;text-decoration:underline;padding:0;min-height:0}
+#hamad-voice .hv-buttons{display:flex;flex-wrap:wrap;gap:4px}
+#hamad-voice .hv-buttons button{font-size:12px;background:#ffffff15}
+#hamad-voice .hv-buttons .hv-play{background:#f3eddf;color:var(--ink)}
+#hamad-voice .hv-credit{display:block;color:#d2c9bb;font-size:10px;margin-top:4px}
+body:has(#flow-bar:not([hidden])) #hamad-voice .hv-tools{bottom:170px}
+body:has(#flow-bar:not([hidden])) #hamad-voice .hv-dialog{bottom:222px}
+body.voice-a3:not(.hv-presenting) #hamad-voice .hv-radio{right:375px;bottom:18px}
+body.hv-presenting #experience>.topbar,body.hv-presenting .bottom-bar,body.hv-presenting #flow-bar,body.hv-presenting .scene-tools,body.hv-presenting #view-options,body.hv-presenting #environment-control,body.hv-presenting #explore-activity-button,body.hv-presenting .view-caption,body.hv-presenting #p01-panel,body.hv-presenting #p01-banner,body.hv-presenting .gesture-hint{display:none!important}
+body.hv-presenting.p01-active #viewport{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+body.hv-presenting #hamad-voice .hv-radio,body.hv-presenting #hamad-voice .hv-tools,body.voice-a3 #hamad-voice .hv-tools{bottom:var(--pad)}
+body.hv-presenting #hamad-voice .hv-dialog,body.voice-a3 #hamad-voice .hv-dialog{bottom:calc(var(--pad) + 52px)}
+#experience:has(#drawer:not([hidden])) #hamad-voice .hv-radio{visibility:hidden}
+@media(max-width:760px){
+#hamad-voice .hv-tools,body:has(#flow-bar:not([hidden])) #hamad-voice .hv-tools{bottom:125px}
+#hamad-voice .hv-dialog,body:has(#flow-bar:not([hidden])) #hamad-voice .hv-dialog{bottom:177px}
+#hamad-voice .hv-radio,body.voice-a3:not(.hv-presenting) #hamad-voice .hv-radio{width:245px;right:8px;bottom:auto;top:125px}
+#hamad-voice .hv-radio h2{font-size:18px}
+#hamad-voice .hv-asking .hv-radio,#hamad-voice.hv-asking .hv-radio{visibility:hidden}
+body.hv-presenting #hamad-voice .hv-radio{top:12px;bottom:auto}
+body.hv-presenting #hamad-voice .hv-tools,body.voice-a3 #hamad-voice .hv-tools{bottom:12px}
+body.hv-presenting #hamad-voice .hv-dialog,body.voice-a3 #hamad-voice .hv-dialog{bottom:64px}
+}
+body.hv-presenting #experience #hamad-voice .hv-tools,body.voice-a3 #experience #hamad-voice .hv-tools{bottom:var(--pad)}
+body.hv-presenting #experience #hamad-voice .hv-dialog,body.voice-a3 #experience #hamad-voice .hv-dialog{bottom:calc(var(--pad) + 52px)}
+#hamad-voice .hv-select{max-width:62%;background:#393633;color:inherit;border:1px solid #ffffff40;border-radius:4px;font:inherit;padding:4px}
+#hamad-voice .hv-results{display:flex;gap:4px;flex-wrap:wrap}
+#hamad-voice .hv-results:not(:empty){margin-top:7px}
+#hamad-voice .hv-results button{border:1px solid #aa9270;text-align:left;font-size:12px}
+#hamad-voice .hv-model{left:50%;top:16px;transform:translateX(-50%);width:min(390px,90vw);padding:12px;background:var(--paper);border-radius:10px;box-shadow:0 4px 22px #201b1a40}
+#hamad-voice .hv-model canvas{width:100%;height:188px;display:block;touch-action:none;background:linear-gradient(#deddd5,#f4f0e6)}
+#hamad-voice .hv-model p{margin:3px 0 7px;font-size:13px}
+@media(max-width:760px){#hamad-voice .hv-model{width:min(280px,85vw);top:10px}#hamad-voice .hv-model canvas{height:100px}}

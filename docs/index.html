@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask Hamad · Airport Sim Live</title>
+<meta name="description" content="Hear a simulated apron call, find its aircraft and replay its moment in Doha. A recorded GPT-Live-1 session by Shariff Raffi.">
+<style>
+* {box-sizing:border-box} body {margin:0;background:#f5f2e9;color:#202521;font-family:Inter,system-ui,sans-serif} main {width:min(1100px,94vw);margin:0 auto;padding:23px 0 36px}
+header, footer, .intro {display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+header {border-bottom:1px solid #bdbdb1;padding-bottom:13px} header strong {letter-spacing:.01em} a {color:#6a2641;text-underline-offset:3px}
+h1 {font:normal clamp(45px,8vw,84px)/1 Georgia,serif;margin:25px 0 14px;color:#482239;letter-spacing:-.05em}
+.intro p {max-width:480px;font-size:17px;line-height:1.4;margin:0 0 15px} .intro {align-items:end}
+video {display:block;width:100%;max-height:66vh;background:#211f21;border-radius:6px} nav {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button {font:inherit;font-size:14px;padding:9px 13px;color:#342b2d;border:1px solid #b5a9a9;background:transparent;border-radius:5px;cursor:pointer}
+button:hover,button:focus-visible {background:#eadce2} button[aria-current="true"] {background:#602d44;color:white;border-color:#602d44}
+details {font-size:15px;line-height:1.55;max-width:80ch;margin:14px 0} summary {cursor:pointer} footer {border-top:1px solid #bdbdb1;padding-top:13px;font-size:14px}
+@media(max-width:680px){.intro{display:block}h1{margin-top:22px}.intro p{font-size:16px}footer{flex-wrap:wrap}video{max-height:none}}
+</style>
+</head><body><main>
+<header><strong>Airport Sim Live</strong><a href="https://github.com/shariffster/ask-hamad">GitHub source</a></header>
+<div class="intro"><h1>Ask Hamad</h1><p>Hear a simulated apron call. Ask to see the aircraft. Replay the moment. Watch a recorded voice session in Doha.</p></div>
+<video controls preload="metadata" playsinline poster="media/replay.jpg" aria-label="Ask Hamad recorded simulator demonstration"><source src="media/ask-hamad.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/captions.vtt"><a href="media/ask-hamad.mp4">Download video</a></video>
+<nav aria-label="Video chapters"><button data-time="0">Hear QR816</button><button data-time="11.5">“Show me that plane”</button><button data-time="19">“Replay that moment”</button><button data-time="29.5">Find a flight to Singapore</button></nav>
+<details><summary>Read the walkthrough</summary><p>At 09:00 Doha time on 1 October, the simulated pilot of QR816 calls the apron. “Show me that plane” takes the camera to the scheduled Doha–Hong Kong leg. “Replay that moment” restores the flight and its radio exchange. “Show me the next flight to Singapore” selects QR942, scheduled for 20:00 Doha time.</p><p>The recording feeds three prepared spoken requests into a live GPT-Live-1 WebRTC session and captures the simulator’s responses. ElevenLabs pilot and ground voices are assembled for the selected leg. The timetable contains 36,167 frozen scheduled legs. The radio dialogue and aircraft movements are simulated.</p></details>
+<footer><span>Shariff Raffi · Solo project</span><span>AI Voice Hackathon · Singapore · 28 November 2026</span></footer>
+</main><script>
+const video = document.querySelector('video');
+const chapters = [...document.querySelectorAll('button[data-time]')];
+for (const button of chapters) {
+  button.addEventListener('click', async () => {
+    if (!video.readyState) await new Promise(resolve => video.addEventListener('loadedmetadata', resolve, {once:true}));
+    video.currentTime = Number(button.dataset.time);
+    await video.play().catch(() => {});
+  });
+}
+video.addEventListener('timeupdate', () => {
+  const current = chapters.filter(button => Number(button.dataset.time) <= video.currentTime).at(-1);
+  for (const button of chapters) button.setAttribute('aria-current',String(button === current));
+});
+</script></body></html>
